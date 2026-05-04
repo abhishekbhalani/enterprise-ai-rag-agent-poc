@@ -44,7 +44,7 @@ def ask(payload: AskRequest) -> AskResponse:
     answer = agent.run(payload.question, docs)
     trace_store.end_span(trace.trace_id, span_agent, {"answer_chars": len(answer)})
 
-    latency_ms = int((perf_counter() - started) * 1000)
+    latency_ms = max(1, int((perf_counter() - started) * 1000))
     citations = [
         Citation(source_id=d.source_id, score=round(d.score, 4), snippet=d.text[:200])
         for d in docs
@@ -64,7 +64,7 @@ def optimize_prompt(payload: PromptOptimizeRequest) -> PromptOptimizeResponse:
     span = trace_store.start_span(trace.trace_id, "prompt.optimize", {"max_chars": payload.max_chars})
 
     optimized = prompt_compressor.optimize(payload.message, max_chars=payload.max_chars)
-    latency_ms = int((perf_counter() - started) * 1000)
+    latency_ms = max(1, int((perf_counter() - started) * 1000))
     original_chars = len(payload.message)
     optimized_chars = len(optimized)
     ratio = round((optimized_chars / original_chars), 4) if original_chars else 1.0

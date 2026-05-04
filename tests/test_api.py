@@ -35,6 +35,7 @@ def test_optimize_prompt() -> None:
     assert response.status_code == 200
     body = response.json()
     assert "trace_id" in body
-    assert body["optimized_chars"] <= body["original_chars"]
+    assert body["optimized_chars"] < body["original_chars"]
     assert body["optimized_chars"] <= 140
     assert body["compression_ratio"] <= 1.0
+    assert body["latency_ms"] >= 1
