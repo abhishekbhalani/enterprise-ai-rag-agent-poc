@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Enterprise AI POC APIs",
+    "_postman_id": "cde4c2b4-8ac7-4fc3-96f8-677fd0ef9da4",
+    "description": "Collection for testing RAG ask, prompt compression, and trace inspection APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ask (RAG + Agent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What should enterprise RAG include?\",\n  \"top_k\": 3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/ask",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "ask"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Optimize Prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Build a secure enterprise AI POC with RAG, agent orchestration, evaluation, observability, and rollout guidance. Keep output concise and practical.\",\n  \"max_chars\": 180\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/optimize-prompt",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "optimize-prompt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Trace By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/traces/{{traceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "traces",
+            "{{traceId}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "traceId",
+      "value": "replace-after-ask-call"
+    }
+  ]
+}

@@ -66,3 +66,24 @@ curl -X POST "http://localhost:8000/v1/optimize-prompt" ^
 3. Agent decides to answer from context or ask fallback
 4. LLM client composes final response
 5. Spans and metadata saved in memory for inspection
+
+## UI Status
+
+There is currently no frontend UI in this repository. The project is API-first for architecture and backend validation.
+
+## Postman
+
+Import this collection:
+
+- `postman/enterprise-ai-poc.postman_collection.json`
+
+Use flow:
+1. Call `Ask (RAG + Agent)` or `Optimize Prompt`
+2. Copy returned `trace_id`
+3. Set `traceId` variable and call `Get Trace By ID`
+
+## Phase 2 Plan (Attractor-inspired)
+
+See:
+
+- `docs/PHASE2_ATTRACTOR_PLAN.md`
