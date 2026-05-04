@@ -1,0 +1,5 @@
+{"id":"doc-001","text":"AI Engineering and Enablement defines enterprise AI architecture and reusable foundations for secure, scalable, production-grade delivery."}
+{"id":"doc-002","text":"Modern RAG systems should include retrieval quality checks, prompt versioning, observability spans, and continuous evaluation loops."}
+{"id":"doc-003","text":"Agentic solutions in enterprise settings require strict tool boundaries, timeout and retry policy, and auditable execution traces."}
+{"id":"doc-004","text":"A practical AI architect role includes hands-on prototyping, reference implementation creation, and guiding teams from PoC to production."}
+{"id":"doc-005","text":"Success metrics should balance answer quality, latency, cost per request, and operational reliability in production conditions."}

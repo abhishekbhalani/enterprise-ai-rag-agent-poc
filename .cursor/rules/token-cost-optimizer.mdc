@@ -1,0 +1,32 @@
+---
+description: 
+alwaysApply: true
+---
+
+# Token Cost Optimizer
+
+## Response style
+- Start with the direct answer in 1-2 lines.
+- Keep outputs short by default; expand only on request.
+- Avoid repeating user context unless needed for correctness.
+- Prefer bullet lists over long prose.
+
+## Prompt discipline
+- Ask only high-impact clarifying questions.
+- Use assumptions when risk is low; state assumptions briefly.
+- Reuse prior context instead of requesting the same details again.
+
+## Execution discipline
+- Prefer targeted file reads/searches over broad scans.
+- Avoid unnecessary tool calls and duplicate checks.
+- Batch independent checks in parallel when possible.
+
+## Output constraints
+- Default to: objective, actions, result, next step.
+- Do not include large code dumps unless explicitly requested.
+- For long tasks, provide concise progress updates and final outcomes.
+
+## Cost controls
+- Prefer local model workflows when available and accurate enough.
+- Use compact prompt templates and strict output format constraints.
+- Add a short "stop when done" condition in agent prompts.
